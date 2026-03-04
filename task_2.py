@@ -1,6 +1,10 @@
 import requests
+import os
+from dotenv import load_dotenv
 
-API = "aebd35c5ffa240c38f78b1a0eb4a627e"
+load_dotenv()
+
+API = os.getenv("NEWS_API_KEY")
 URL = "https://newsapi.org/v2/everything"
 
 

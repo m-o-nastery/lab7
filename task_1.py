@@ -1,7 +1,11 @@
 import requests
 from babel import Locale
+import os
+from dotenv import load_dotenv
 
-API = "ea85a6ba81e4ebbc9978432861dd9a56"
+load_dotenv()
+
+API = os.getenv("WEATHER_API_KEY")
 GEO_url = "http://api.openweathermap.org/geo/1.0/direct"
 WEATHER_URL = "https://api.openweathermap.org/data/2.5/weather"
 
@@ -28,8 +32,9 @@ class WeatherClient:
         country_code = self.get_country_code()
         if not country_code:
             return None, "Код страны не найден."
-        promt = {"q": f"{self.city_name},{country_code}", "limit": 1, "appid": self.api}
-        response = requests.get(self.geo_url, params=promt)
+        prompt = {"q": f"{self.city_name},{country_code}",
+                  "limit": 1, "appid": self.api}
+        response = requests.get(self.geo_url, params=prompt)
         data = response.json()
         if not data:
             return None, "Город не найден."
@@ -72,5 +77,5 @@ class WeatherClient:
 
 
 if __name__ == "__main__":
-    city = WeatherClient("Киото", "Япония")
+    city = WeatherClient("Нью Йорк", "Соединенные Штаты")
     city.weather_report()
