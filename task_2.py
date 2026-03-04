@@ -23,23 +23,27 @@ class NewsClient:
             "language": f"{self.language}",
             "pageSize": f"{self.page_size}",
         }
+        try:
+            response = requests.get(self.url, params=prompt)
+            data = response.json()
+            articles = data.get("articles", [])
+            articles_dict = {}
 
-        response = requests.get(self.url, params=prompt)
-        data = response.json()
-        articles = data.get("articles", [])
-        articles_dict = {}
-
-        for i, article in enumerate(articles, 1):
-            articles_dict[i] = {
-                "title": article.get("title"),
-                "author": article.get("author"),
-                "source": article.get("source"),
-                "url": article.get("url"),
-            }
-        return articles_dict
+            for i, article in enumerate(articles, 1):
+                articles_dict[i] = {
+                    "title": article.get("title"),
+                    "author": article.get("author"),
+                    "source": article.get("source"),
+                    "url": article.get("url"),
+                }
+            return articles_dict
+        except requests.exceptions.RequestException:
+            return {"Ошибка": "Нет подключения к интернету"}
 
     def news_report(self):
         articles_dict = self.get_news()
+        if "Ошибка" in articles_dict:
+            print(f"{articles_dict['Ошибка']}")
         print("-" * 30)
         for i, info in articles_dict.items():
             print(f"Статья №{i}")
